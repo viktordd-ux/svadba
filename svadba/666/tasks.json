@@ -1,0 +1,459 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Commercial button: rename to Получить коммерческое",
+      "description": "In the theme ensure the commercial offer button label is 'Получить коммерческое' everywhere: ACF field labels in inc/acf.php (calculator_commercial_button, calc_page_commercial_button), and fallback in inc/template-tags.php. Do not change behaviour yet, only labels/defaults.",
+      "priority": 1,
+      "status": "done"
+    },
+    {
+      "id": 2,
+      "title": "Commercial button: no popup, only download",
+      "description": "Ensure the commercial button (data-calculator-commercial) never opens a popup. In assets/js/main.js it already uses preventDefault and fetch for PDF; remove or bypass any code that could open a modal for this button. Button must only trigger PDF generation and file download.",
+      "priority": 2,
+      "status": "done"
+    },
+    {
+      "id": 3,
+      "title": "Commercial button: loader then PDF download",
+      "description": "Add a visible loader state on the commercial button (e.g. spinner or 'Загрузка...') while the PDF request is in progress. When the response arrives, remove loader and trigger the PDF download (existing blob/download logic). Use the same button element; disable it during load.",
+      "priority": 3,
+      "status": "done"
+    },
+    {
+      "id": 4,
+      "title": "Services page: identify template and structure",
+      "description": "Find which template renders the main services listing page (slug uslugi) and the markup for service cards. Document in a short comment or readme: template file, CSS classes for cards, and where child service pages are output. No design changes yet.",
+      "priority": 4,
+      "status": "done"
+    },
+    {
+      "id": 5,
+      "title": "Services page: card styles (font and colors)",
+      "description": "Add or update CSS for the services page cards so they look clean and use the site font and color variables (e.g. from inc/assets.php or main.css). Cards: background, border, typography, spacing. Keep BEM naming. Do not add animations yet.",
+      "priority": 5,
+      "status": "done"
+    },
+    {
+      "id": 6,
+      "title": "Services page: card animations",
+      "description": "Add subtle animations for services cards: e.g. hover (scale or shadow) and optional scroll reveal (data-reveal or similar). Use CSS transitions/transforms and existing site style. Ensure animations are smooth and match the rest of the site.",
+      "priority": 6,
+      "status": "done"
+    },
+    {
+      "id": 7,
+      "title": "Popups: add email field to all forms",
+      "description": "In inc/popups.php ensure every popup form includes an email input (name, phone, email, message). Add placeholder for email. If shortcode is used, ensure the default form has email. Update all default popup forms to have: name, phone, email, message (textarea), submit button.",
+      "priority": 7,
+      "status": "done"
+    },
+    {
+      "id": 8,
+      "title": "Popups: ensure full data for managers",
+      "description": "Review all places that render popups (footer, template parts, front-page). Ensure each form has name, phone, email, message; mark name and phone as required. Add hidden input or data attribute for popup_id so we know the source. No backend save yet.",
+      "priority": 8,
+      "status": "done"
+    },
+    {
+      "id": 9,
+      "title": "CRM: register storage for leads",
+      "description": "Create custom post type 'ooozakon_lead' (or custom table) for CRM leads. Fields: popup_id (source), name, phone, email, message, created date. Register CPT in theme (inc/crm.php or similar), with admin UI hidden (we will use custom CRM page). Save capability so only admins can view.",
+      "priority": 9,
+      "status": "done"
+    },
+    {
+      "id": 10,
+      "title": "CRM: AJAX save lead on popup submit",
+      "description": "Add wp_ajax handler for popup form submit: validate name, phone, optionally email and message; save as ooozakon_lead post (or row). Accept popup_id in POST. Return JSON success/error. Use nonce. File: e.g. inc/crm.php, include from functions.php.",
+      "priority": 10,
+      "status": "done"
+    },
+    {
+      "id": 11,
+      "title": "CRM: wire popup forms to AJAX submit",
+      "description": "In JS (main.js or separate): on popup form submit prevent default, send form data + popup_id via AJAX to the new CRM endpoint. On success show message and close modal; on error show error. Ensure all popups (popup-client, popup-consultation, etc.) use this handler.",
+      "priority": 11,
+      "status": "done"
+    },
+    {
+      "id": 12,
+      "title": "CRM: admin menu and leads list page",
+      "description": "Add WordPress admin menu 'CRM' or 'Заявки'. Create first submenu page that lists all leads (ooozakon_lead): table with columns source (popup_id), name, phone, email, message, date. Group or filter by popup_id so managers can see applications by popup. No payments yet.",
+      "priority": 12,
+      "status": "done"
+    },
+    {
+      "id": 13,
+      "title": "Payments: save init to CRM storage",
+      "description": "When Tinkoff payment is initiated (ooozakon_tinkoff_init_payment in inc/tinkoff.php), save a record: order_id, amount, service_name, post_id, payment_id (Tinkoff), status 'pending', created. Use custom post type 'ooozakon_payment' or separate table. Return success as now.",
+      "priority": 13,
+      "status": "done"
+    },
+    {
+      "id": 14,
+      "title": "Payments: update status on success/fail",
+      "description": "On payment success page (template-payment-success.php) or via Tinkoff webhook: find payment by order_id and set status to 'success'. On fail page (template-payment-failed.php): set to 'failed'. If no webhook, use GET params from Tinkoff redirect (OrderId, etc.) to update the record.",
+      "priority": 14,
+      "status": "done"
+    },
+    {
+      "id": 15,
+      "title": "CRM: payments section in admin",
+      "description": "Add second CRM submenu page 'Payments' or 'Оплаты': list all ooozakon_payment records with order_id, amount, service_name, status, date. Allow filter by status. So managers can see what is paid and from which order. Optional: link to lead if we store email/order_id in leads.",
+      "priority": 15,
+      "status": "done"
+    },
+    {
+      "id": 16,
+      "title": "Service page: compact spacing and CSS variables",
+      "description": "In assets/css/luxury-pages.css (and main.css if needed) for template-service sections: reduce section padding by 20-30% using clamp/fluid spacing; reduce inner block padding by 15-20%; reduce service-hero height by ~15%. Add or use CSS variables for --space-section, --space-block. Keep brand colors (dark blue, gold). Do not change HTML in template-service.php yet.",
+      "priority": 16,
+      "status": "done"
+    },
+    {
+      "id": 17,
+      "title": "Service page: typography and gold accents",
+      "description": "In luxury-pages.css for service template: increase heading contrast (font-weight/color); add slight letter-spacing to section titles; add gold accent underlines (pseudo-element or border-bottom) for key headings. Use existing gold variable. Ensure text remains readable on dark blue.",
+      "priority": 17,
+      "status": "done"
+    },
+    {
+      "id": 18,
+      "title": "Service page: scroll-reveal and depth",
+      "description": "Add scroll-triggered animations: use Intersection Observer in assets/js/main.js (or new service-page.js) for sections with class like data-reveal or .service-hero, .service-advantages, etc. Animate: opacity 0->1, transform translateY(40px)->0; duration 0.6-0.8s, ease-out. Add data-reveal-stagger for card containers with stagger 0.1-0.15s per child. Use transform only (GPU). Add prefers-reduced-motion media query: skip or shorten animations.",
+      "priority": 18,
+      "status": "done"
+    },
+    {
+      "id": 19,
+      "title": "Service page: CTA button states (hover, active, ripple)",
+      "description": "In luxury-pages.css and main.css: for .btn, .service-cta__btn, .service-payment__btn, .service-process__btn - add hover: gold glow (box-shadow), lift 2-4px (transform translateY), gradient shift if applicable; active: scale(0.97), 120ms transition. In JS: add optional ripple effect on click (create span, animate, remove). Use transform for all motion. Keep brand colors.",
+      "priority": 19,
+      "status": "done"
+    },
+    {
+      "id": 20,
+      "title": "Service page: hero block redesign",
+      "description": "In template-service.php and luxury-pages.css: service-hero - add layered background (gradient overlay or soft radial gradient on dark blue); optional subtle CSS animation for background-position or gradient shift (slow, 15-20s). Animate hero title and text on load (fade + translateY) via JS or CSS animation. Make CTA button in hero (if any) have stronger gold glow. Do not add heavy particles; optional very subtle decorative element only.",
+      "priority": 20,
+      "status": "done"
+    },
+    {
+      "id": 21,
+      "title": "Service page: advantages cards (hover, tilt, glow)",
+      "description": "In luxury-pages.css for .service-advantages .cards__item: hover - lift (translateY -4px), border/box-shadow gold glow, transition 0.3s; add perspective: 800px on container and slight rotateX/rotateY on card hover (subtle 3D tilt). Animate card icon if present (scale or opacity). Use transform only.",
+      "priority": 21,
+      "status": "done"
+    },
+    {
+      "id": 22,
+      "title": "Service page: process block as timeline",
+      "description": "In template-service.php and luxury-pages.css: redesign .service-process as vertical timeline - left or center line connecting steps; each step has number in circle. In JS: on scroll, animate progress line fill (height or stroke-dashoffset) based on steps in view. Active step gets gold highlight. Animate step number appearance (scale or opacity) when in view. Keep content structure (title, description per step).",
+      "priority": 22,
+      "status": "done"
+    },
+    {
+      "id": 23,
+      "title": "Service page: price list table interactions",
+      "description": "In luxury-pages.css for .service-price-list__table: row hover - background fade to lighter/gold tint, smooth transition; optional slight horizontal padding expansion. Highlight price cell (font-weight or color) on row hover. Use transition on background and transform. Keep table accessible.",
+      "priority": 23,
+      "status": "done"
+    },
+    {
+      "id": 24,
+      "title": "Service page: calculator block polish",
+      "description": "In luxury-pages.css and main.js for .cost-calc--service: input/select focus - gold outline (box-shadow or border); smooth focus transition. Calculator container slight scale or glow on hover. Animate cost result change (data-calculator-result) - optional number count-up or fade transition when value updates. Use transform/opacity for 60fps.",
+      "priority": 24,
+      "status": "done"
+    },
+    {
+      "id": 25,
+      "title": "Service page: payment block 3D and glow",
+      "description": "In luxury-pages.css for .service-payment: add subtle 3D effect (transform-style preserve-3d, perspective) on .service-payment__inner or card wrapper; on hover apply light rotateX. Add soft glow around .service-payment__logo area (box-shadow or pseudo-element). Keep layout; enhance only visuals.",
+      "priority": 25,
+      "status": "done"
+    },
+    {
+      "id": 26,
+      "title": "Service page: section depth and dividers",
+      "description": "In luxury-pages.css: add soft radial or linear gradient overlays on section backgrounds (dark blue base) for depth; thin light/gold divider lines between sections (border-top or pseudo-element, low opacity). Smooth background color transition between .service-hero, .service-advantages, .service-features, etc. Optional subtle parallax on one background (background-attachment or transform) with prefers-reduced-motion fallback.",
+      "priority": 26,
+      "status": "done"
+    },
+    {
+      "id": 27,
+      "title": "Service page: reduced motion and performance",
+      "description": "Add @media (prefers-reduced-motion: reduce) in luxury-pages.css for service template: disable or shorten animations (transition-duration 0.01ms or remove transform). Ensure all motion uses transform/opacity (no top/left). Add will-change only where needed and remove after animation. Verify no layout shift; images in template use loading=lazy if not already.",
+      "priority": 27,
+      "status": "done"
+    },
+    {
+      "id": 28,
+      "title": "Service page: mobile compact and sticky CTA",
+      "description": "In luxury-pages.css and template-service.php: for max-width 768px (and 480px if needed) further reduce section padding and hero height on service template; simplify or shorten animations (fade only, no stagger). Add fixed bottom bar with primary CTA (e.g. 'Оплатить по расчету' or 'Стать клиентом') - visible on service pages only, z-index above content, safe area padding. In JS optionally show/hide fixed CTA based on scroll (e.g. show after calculator in view).",
+      "priority": 28,
+      "status": "done"
+    },
+    {
+      "id": 29,
+      "title": "CRM analysis: document existing patterns (mandatory)",
+      "description": "MANDATORY STAGE 1. Analyze the existing custom CRM in WordPress admin (theme): wp-content/themes/ooozakon/inc/crm.php and related code. Document briefly in a new markdown file in theme root (e.g. wp-content/themes/ooozakon/CRM-ARCHITECTURE.md): how CRM sections are registered (CPT or not), how statuses are implemented (post_status vs meta), how manager comments are implemented (if any), meta boxes vs ACF, filtering/sorting approach, custom roles/capabilities, how the application 'card' is displayed (list/details). Do NOT change architecture; only document what exists and what pattern we will repeat for 'Вакансии'.",
+      "priority": 1,
+      "status": "done"
+    },
+    {
+      "id": 30,
+      "title": "Vacancies: add ACF fields (homepage block + recaptcha + vacancy pages)",
+      "description": "Add ACF (inc/acf.php) strictly using existing acf_add_local_field_group pattern. 1) Homepage block 'Вакансии' (front_page group_ooozakon_homepage): section title, subtitle, background image, overlay opacity (0..1), and items (3 cards like on recruitment CTA: card title + button text + button link) OR if you implement single-CTA block, ensure all data is editable via ACF. Keep naming convention like home_* (e.g. home_vacancies_*). 2) Add a new tab in Theme Settings options page for Google reCAPTCHA keys: site_key + secret_key (store in options via get_field(...,'option')). 3) Add ACF group for vacancy page template (template-vacancy.php): vacancy description (wysiwyg/textarea) and optional 'apply button text'.",
+      "priority": 2,
+      "status": "done"
+    },
+    {
+      "id": 31,
+      "title": "Homepage vacancies block: верстка + CSS в стиле сайта",
+      "description": "Implement the new editable homepage block 'Вакансии' in front-page.php using existing patterns: <section> + .container, no inline scripts, responsive. Add styles in assets/css/home-landing.css (preferred for homepage) so block matches premium site style: background image + overlay with ACF opacity, 3 equal cards in a row on desktop, stack on mobile, button styled with existing .btn and ripple (.js-ripple). Ensure width matches other blocks, fully adaptive, and uses existing color variables/typography.",
+      "priority": 3,
+      "status": "done"
+    },
+    {
+      "id": 32,
+      "title": "Vacancies pages: create templates and ensure core pages",
+      "description": "Implement vacancies as PAGES (not CPT) to match existing site structure (see inc/setup.php services pages pattern). 1) Add a parent page 'Вакансии' (slug vakansii) in inc/setup.php core pages creation (ooozakon_ensure_core_pages). 2) Create templates: template-vacancies.php (listing positions), template-vacancy.php (single position), template-vacancy-form.php (application form page). 3) In setup.php optionally ensure at least 1 example vacancy child page under /vakansii/ and for each vacancy create a child page 'anketa' using template-vacancy-form.php (so each position has its own form URL). Keep code style consistent with setup.php.",
+      "priority": 4,
+      "status": "done"
+    },
+    {
+      "id": 33,
+      "title": "Vacancies listing page: верстка + адаптив",
+      "description": "Implement template-vacancies.php markup and styling so it matches site blocks: show page title and list of vacancy child pages (positions) as cards/rows with link to position. Use .container and existing card/button styles; add minimal CSS either in main.css/luxury-pages.css or a new template-specific CSS enqueued via inc/assets.php (follow existing enqueue patterns). Ensure fully responsive.",
+      "priority": 5,
+      "status": "done"
+    },
+    {
+      "id": 34,
+      "title": "Vacancy single page: description + 'Откликнуться' button",
+      "description": "Implement template-vacancy.php: show vacancy title and description (from ACF field on the page; fallback to page content if empty). Add button 'Откликнуться' that links to its child анкета page (e.g. /vakansii/{slug}/anketa/). Button uses existing .btn styles and matches site look. No inline JS.",
+      "priority": 6,
+      "status": "done"
+    },
+    {
+      "id": 35,
+      "title": "Vacancy form page: AJAX form + phone mask + recaptcha",
+      "description": "Implement template-vacancy-form.php with a form containing fields: ФИО* (required), Телефон* (required, with mask), Email, Образование, Регион, О себе (textarea), Загрузка резюме (file). Add Google reCAPTCHA (no plugins): include widget or token and verify server-side. Front-end validation + graceful error messages. Submit via AJAX to admin-ajax.php with nonce; show 'Спасибо, заявка отправлена' without redirect. No inline scripts: add JS in a new file (e.g. assets/js/vacancies.js) and enqueue only on this template via inc/assets.php. Implement basic phone masking in vanilla JS (no external libs). Add anti-spam: nonce + honeypot field and/or timing check.",
+      "priority": 7,
+      "status": "done"
+    },
+    {
+      "id": 36,
+      "title": "CRM storage: register Vacancies section (hidden CPT + meta + capabilities)",
+      "description": "Extend existing CRM architecture in inc/crm.php: register a new hidden CPT for vacancy applications (naming consistent with ooozakon_lead/ooozakon_payment, e.g. ooozakon_vacancy_lead). show_ui false, stored as publish. Register post meta with sanitize_callback + auth_callback (manage_options). Meta fields required: full_name, phone, email, education, region, about, vacancy_page_id, vacancy_title, resume_attachment_id (or stored file), resume_original_name, status (default 'new'), created_at. Capabilities must mirror existing CRM CPTs (manage_options).",
+      "priority": 8,
+      "status": "done"
+    },
+    {
+      "id": 37,
+      "title": "AJAX handler: save vacancy application + safe file upload",
+      "description": "Implement wp_ajax + wp_ajax_nopriv handler in inc/crm.php for vacancy form submit. Requirements: check_ajax_referer nonce, sanitize all fields, server-side validation (required name/phone, email if provided), verify reCAPTCHA with Google API using keys from ACF options. Handle resume upload via wp_handle_upload; store safely: create attachment, store attachment ID + original filename in meta; do NOT expose public direct URL in response. Return JSON success/error. Ensure correct permissions and prevent direct posting abuse.",
+      "priority": 9,
+      "status": "done"
+    },
+    {
+      "id": 38,
+      "title": "CRM admin: Vacancies list + фильтрация по статусам + сортировка по дате",
+      "description": "Add new CRM submenu page under existing 'CRM' menu in inc/crm.php: 'Вакансии' (slug e.g. ooozakon-crm-vacancies). Render a table similar to leads/payments: columns (Дата, Статус, Должность, ФИО, Телефон, Email, Регион, Образование, Резюме). Add filter dropdown by status (Новая, В работе, Отказ, Принят) implemented the same way as payments filtering (meta_query on status). Sort by date DESC. Add link from each row to a 'карточка' view (details) within the same submenu page via GET parameter.",
+      "priority": 10,
+      "status": "done"
+    },
+    {
+      "id": 39,
+      "title": "CRM card: status change + internal manager comments",
+      "description": "Implement vacancy application 'card' view in the CRM submenu (same page, conditional branch by GET param). In the card view show all fields + secure resume download link. Add ability for manager to change status (Новая/В работе/Отказ/Принят) via admin-post action with nonce and manage_options check (pattern similar to newsletter sending). Implement internal manager comments (no plugins): store in post meta as an array (timestamp, user_id, text) and provide a form to add a new comment; show comments history. Ensure all inputs are sanitized and only visible to manage_options users.",
+      "priority": 11,
+      "status": "done"
+    },
+    {
+      "id": 40,
+      "title": "Secure resume download endpoint (admin only)",
+      "description": "Add a secure download endpoint for resumes referenced in CRM card/list. Use admin-ajax.php (wp_ajax) and require current_user_can('manage_options') + nonce. Resolve attachment/file path from stored meta and stream file with correct headers. Do not expose direct uploads URL publicly from CRM UI; use this endpoint link instead.",
+      "priority": 12,
+      "status": "done"
+    },
+    {
+      "id": 41,
+      "title": "Vacancies: fix /vakansii/ 404 by ensuring root page exists",
+      "description": "Ensure the root page 'Вакансии' (slug `vakansii`) exists even if `ooozakon_ensure_core_pages()` already ran previously. Do NOT rely on one-time setup version. Add a continuous admin_init ensure function (similar to `ooozakon_ensure_service_pages`) that: (1) finds/creates the page with slug `vakansii` and title 'Вакансии', (2) assigns template `template-vacancies.php`, (3) if it had to create it, flush rewrite rules once (guarded by an option) so permalink /vakansii/ works immediately. Keep code style consistent with `inc/setup.php`.",
+      "priority": 1,
+      "status": "done"
+    },
+    {
+      "id": 42,
+      "title": "Vacancy page must include the application form (no separate anketa)",
+      "description": "Change UX per requirement: when opening a specific vacancy page (template `template-vacancy.php`) it must show the input form on the same page (ФИО*, телефон*, email, образование, регион, о себе, резюме upload, reCAPTCHA, AJAX submit, success message without redirect). Reuse existing form markup/logic from `template-vacancy-form.php` and `assets/js/vacancies.js` to avoid duplication: extract shared form rendering into a helper (e.g. a function in `inc/vacancy-form.php`) and call it from `template-vacancy.php`. Update `inc/assets.php` so `assets/js/vacancies.js` is enqueued both for `template-vacancy.php` and `template-vacancy-form.php`. Keep no inline scripts. Keep CRM submit action and hidden fields `vacancy_page_id`/`vacancy_title` correct. Optionally keep old `anketa` pages but they must redirect to the parent vacancy (301) or show the same form so users never land on an empty step.",
+      "priority": 2,
+      "status": "done"
+    },
+    {
+      "id": 43,
+      "title": "Vacancies listing must not show anketa pages",
+      "description": "Update `template-vacancies.php` so the vacancies list shows only actual vacancy pages (children of /vakansii/) and excludes any technical children like `anketa` if they still exist. Also ensure the card button/link goes to the vacancy page (not anketa). Keep the current BEM classes and styling hooks in `assets/css/luxury-pages.css`.",
+      "priority": 3,
+      "status": "done"
+    },
+    {
+      "id": 44,
+      "title": "Seed ACF demo data so the vacancy page is visibly filled",
+      "description": "Add a one-time admin_init seeder (guarded by an option like `ooozakon_vacancies_demo_seed_v1`) that fills required ACF fields and content so the pages are NOT empty when we open them: (1) for the homepage vacancies block, set `home_vacancies_title`, `home_vacancies_subtitle`, `home_vacancies_overlay_opacity`, and `home_vacancies_items` (3 cards) with links to /vakansii/ and/or to example vacancy pages; (2) create 2-3 example vacancy child pages under /vakansii/ (if missing) and set their `vacancy_description` ACF (and/or page content fallback) so the vacancy page shows real text + form; (3) set `vacancy_apply_button_text` if used. Do NOT set real reCAPTCHA keys; just leave admin hint if they are missing. Use ACF API (update_field) only if available; otherwise set post_content as fallback. Keep all changes in theme code, no plugins.",
+      "priority": 4,
+      "status": "done"
+    },
+    {
+      "id": 45,
+      "title": "Свадьба: структура проекта и базовый HTML",
+      "description": "Создать в корне проекта (родитель 666) структуру: index.html, папка /css со style.css, папка /js со script.js, папка /images для ассетов. Вся вёрстка — в одной папке, без WordPress, чтобы папку можно было целиком залить в GitHub и поднять на бесплатном статическом хостинге. Базовый HTML5 с семантическими секциями под лендинг свадебного приглашения. Mobile-first. Без фреймворков — только HTML5, CSS3, Vanilla JS.",
+      "priority": 1,
+      "status": "done"
+    },
+    {
+      "id": 46,
+      "title": "Свадьба: дизайн-система (переменные, шрифты, типографика)",
+      "description": "В style.css: CSS-переменные для палитры — olive green, dark olive, beige, cream. Подключить Google Fonts: serif для заголовков, script для декоративного текста, sans-serif для основного текста. Задать иерархию типографики. Цвета управлять только через переменные.",
+      "priority": 2,
+      "status": "done"
+    },
+    {
+      "id": 47,
+      "title": "Свадьба: базовая сетка и адаптив",
+      "description": "Реализовать адаптивную сетку: breakpoints mobile (по умолчанию), tablet 768px, desktop 1200px. Flexbox/Grid. Секции вертикально. Без поломки вёрстки, масштабирование изображений, читаемая типографика на всех устройствах.",
+      "priority": 3,
+      "status": "done"
+    },
+    {
+      "id": 48,
+      "title": "Свадьба: секция Hero — разметка и контент",
+      "description": "Hero-секция: декоративный скрипт «Наша история», имена «РОМАН & ВАЛЕРИЯ», центральное фото пары, заголовок «День, о котором мы мечтали», текст приглашения, дата свадьбы 08/08/2026. Весь текст и путь к фото — сразу в HTML/коде, без админки.",
+      "priority": 4,
+      "status": "done"
+    },
+    {
+      "id": 49,
+      "title": "Свадьба: Hero — мини-календарь августа",
+      "description": "Добавить в Hero мини-календарь на август с визуальной подсветкой даты свадьбы (08.08.2026). Календарь в стиле лендинга, дата задаётся в коде (HTML/JS).",
+      "priority": 5,
+      "status": "done"
+    },
+    {
+      "id": 50,
+      "title": "Свадьба: секция «Место проведения»",
+      "description": "Секция «Место проведения»: карточка с названием ресторана (Maison La Prairie), адресом, одной картинкой места и кнопкой «Построить маршрут». Название, адрес, путь к изображению и координаты — прямо в HTML/JS, без админки.",
+      "priority": 6,
+      "status": "done"
+    },
+    {
+      "id": 51,
+      "title": "Свадьба: кнопка «Построить маршрут» — Yandex Maps",
+      "description": "Кнопка «Построить маршрут» должна открывать Yandex Maps по координатам места в новой вкладке. Координаты задать в коде (data-атрибут или константа в script.js). URL Yandex Maps с параметрами координат.",
+      "priority": 7,
+      "status": "done"
+    },
+    {
+      "id": 52,
+      "title": "Свадьба: секция «Программа дня»",
+      "description": "Секция «Программа дня»: вертикальный таймлайн. Элементы: 15:00 Сбор гостей, 15:30 Торжественная церемония, 16:30 Welcome. Декоративные разделители, минималистичный макет. Текст каждого пункта — прямо в HTML.",
+      "priority": 8,
+      "status": "done"
+    },
+    {
+      "id": 53,
+      "title": "Свадьба: секция «Дресс-код»",
+      "description": "Секция «Дресс-код»: текст с описанием дресс-кода, блоки палитры цветов, примеры образов (изображения), подписи к цветам. Тексты и пути к картинкам — в HTML/CSS, цвета в style.css (переменные или прямо в коде).",
+      "priority": 9,
+      "status": "done"
+    },
+    {
+      "id": 54,
+      "title": "Свадьба: секция «Совсем скоро» — таймер обратного отсчёта",
+      "description": "Секция «Совсем скоро» с таймером обратного отсчёта до 08 августа 2026, 15:00. Формат: дни, часы, минуты, секунды. Обновление раз в секунду на JavaScript. Дата таймера — константа в script.js.",
+      "priority": 10,
+      "status": "done"
+    },
+    {
+      "id": 55,
+      "title": "Свадьба: секция «Анкета» (RSVP) — разметка формы",
+      "description": "Секция «Анкета»: текст про ответ до 1 июня — прямо в HTML. Форма: Имя, Подтверждение присутствия (Да/Нет), Количество гостей, Предпочтения по еде, Сообщение паре, кнопка отправки. Разметка с name, отправка в Telegram (без бэкенда/админки).",
+      "priority": 11,
+      "status": "done"
+    },
+    {
+      "id": 56,
+      "title": "Свадьба: валидация формы RSVP",
+      "description": "Валидация формы анкеты: обязательные поля, проверка ввода, вывод сообщений об ошибках. После успешной отправки показывать сообщение об успехе. Не перезагружать страницу при отправке (подготовка к AJAX/Telegram).",
+      "priority": 12,
+      "status": "done"
+    },
+    {
+      "id": 57,
+      "title": "Свадьба: отправка формы в Telegram",
+      "description": "При отправке формы RSVP отправлять данные в Telegram Bot API: имя, статус присутствия, кол-во гостей, предпочтения по еде, сообщение. В сообщении бота — все поля. После успешной отправки показать сообщение об успехе. Без тяжёлых библиотек.",
+      "priority": 13,
+      "status": "done"
+    },
+    {
+      "id": 58,
+      "title": "Свадьба: анимации при скролле (IntersectionObserver)",
+      "description": "Лёгкие анимации при появлении в viewport: fade in, slide up, мягкое появление. Использовать IntersectionObserver. Без тяжёлых анимационных библиотек. Плавные и производительные переходы.",
+      "priority": 14,
+      "status": "done"
+    },
+    {
+      "id": 59,
+      "title": "Свадьба: плавная прокрутка",
+      "description": "Включить плавную прокрутку по странице: scroll-behavior: smooth. Ссылки/кнопки на секции должны прокручивать к ним плавно.",
+      "priority": 15,
+      "status": "done"
+    },
+    {
+      "id": 60,
+      "title": "Свадьба: параллакс для фонов",
+      "description": "Добавить лёгкий параллакс для фоновых секций. Использовать CSS transform или небольшой JS. Без тяжёлых техник, плавно и без просадок производительности.",
+      "priority": 16,
+      "status": "done"
+    },
+    {
+      "id": 61,
+      "title": "Свадьба: UX — переходы, отступы, кнопки, декор",
+      "description": "Улучшения UX: плавные переходы между секциями, аккуратные отступы, лёгкие декоративные элементы, hover-эффекты для кнопок, улучшение визуальной иерархии, мягкие тени и оверлеи где уместно.",
+      "priority": 17,
+      "status": "done"
+    },
+    {
+      "id": 62,
+      "title": "Свадьба: одна папка под GitHub и статический хостинг",
+      "description": "Весь проект — только статические файлы в одной папке: index.html, /css/style.css, /js/script.js, /images. Без WordPress, без серверного кода. Папку можно целиком залить в репозиторий GitHub и подключить бесплатный хостинг (GitHub Pages, Netlify, Vercel и т.п.). Добавить в корень README с краткой инструкцией по деплою. Относительные пути для CSS/JS/images, чтобы сайт открывался с любого поддомена.",
+      "priority": 18,
+      "status": "done"
+    },
+    {
+      "id": 63,
+      "title": "Свадьба: производительность",
+      "description": "Оптимизация: оптимизировать изображения, lazy loading для картинок, по возможности минимизировать CSS и JS. Быстрая загрузка страницы.",
+      "priority": 19,
+      "status": "done"
+    },
+    {
+      "id": 64,
+      "title": "Свадьба: доступность (a11y)",
+      "description": "Доступность: семантичный HTML, alt у всех изображений, доступность с клавиатуры, достаточный контраст цветов.",
+      "priority": 20,
+      "status": "done"
+    },
+    {
+      "id": 65,
+      "title": "Свадьба: SEO и Open Graph",
+      "description": "SEO: meta title, meta description, правильная иерархия заголовков (h1–h6), Open Graph теги для превью в соцсетях.",
+      "priority": 21,
+      "status": "done"
+    }
+  ]
+}

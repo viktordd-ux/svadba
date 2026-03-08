@@ -1,0 +1,67 @@
+Ralph progress log. One line per completed task.
+---
+Task 1 (Commercial button label): Verified all labels/defaults are already 'Получить коммерческое' in acf.php (calculator_commercial_button, calc_page_commercial_button) and template-tags.php fallbacks. No changes needed.
+Task 2 (Commercial button no popup): Excluded [data-calculator-commercial] links from the generic a[href^="#"] modal handler and added e.stopPropagation() in the commercial click handler, ensuring the button only triggers PDF download — never a popup.
+Task 3: Added loading state ("Загрузка...") and temporary disable for the commercial button during PDF fetch, then restore state and trigger existing blob download on response.
+Task 4: Identified `/uslugi/` rendering path (`page.php` + `template-parts/sections/cards.php`), documented card CSS classes and child service output location in `wp-content/themes/ooozakon/README-services-page.md`.
+Task 5: Updated services cards styles in `assets/css/luxury-pages.css` to use theme font/color variables with cleaner background, border, typography, and spacing (no animations).
+Task 6: Added subtle services card hover animation (lift/shadow/scale) and scroll reveal with staggered IntersectionObserver for `cards.php` items via `luxury-pages.css` and `assets/js/main.js`.
+Task 7: Updated `inc/popups.php` default popup form to include required `email` field and added shortcode fallback rendering that keeps the default name/phone/email/message/submit form structure.
+Task 8: Updated popup-related forms in footer, shared popup renderer, and press template part to include name/phone/email/message fields, required name+phone, and popup_id markers via hidden inputs/data attributes.
+Task 9: Added CRM lead storage via hidden `ooozakon_lead` CPT in `inc/crm.php` with registered meta fields (popup_id, name, phone, email, message), admin-only capabilities, and theme bootstrap include in `functions.php`.
+Task 10: Added AJAX popup lead submit handler with nonce and input validation (name/phone required, email optional), saving to `ooozakon_lead` CPT and returning JSON success/error.
+Task 11: Wired all `.site-modal[data-popup-id]` popup forms to unified AJAX submit in `assets/js/main.js`, sending form data + popup_id to CRM endpoint with success/error messages and auto-close on success.
+Task 12: Added WordPress CRM admin menu with leads list page for `ooozakon_lead`, showing source/name/phone/email/message/date and popup_id filter for managers.
+Task 13: Added CRM payment init storage via hidden `ooozakon_payment` CPT and save call from Tinkoff Init with order_id, amount, service_name, post_id, payment_id, pending status, and created timestamp.
+Task 14: Added payment status updates by order_id for Tinkoff success/fail redirects and a REST webhook endpoint that marks matching CRM payments as success.
+Task 15: Added CRM admin submenu "Оплаты" with payments table (order_id, amount, service_name, status, date) and status filter for ooozakon_payment records.
+Task 16: Compacted service template spacing via scoped `--space-section`/`--space-block` clamp variables, reduced inner service block paddings, and lowered service hero vertical size in `assets/css/luxury-pages.css`.
+Task 17: Updated service-page headings in luxury-pages.css with stronger contrast, slight letter-spacing, and gold accent underlines using existing accent variable.
+Task 18: Added service-page scroll reveal with IntersectionObserver (translate3d 40px -> 0, 0.7s ease-out), staggered card animation (0.12s steps), and prefers-reduced-motion fallback in template-service.php, main.js, and luxury-pages.css.
+Task 19: Added premium CTA button hover/active states for .btn and service CTA/payment/process buttons (gold glow, lift, gradient shift, 120ms active scale) and optional click ripple span animation in main.js.
+Task 20: Redesigned service hero with layered dark-blue/radial gradients and subtle 18s background shift, added load-in fade/translateY animation for hero content, and added hero CTA button with stronger gold glow.
+Task 21: Enhanced `.service-advantages` cards with 800px perspective, subtle 3D hover tilt/lift (`translateY(-4px)` + rotateX/rotateY), gold border/shadow glow, and icon transform animation on hover.
+Task 22: Reworked `.service-process` into a vertical timeline with numbered circles, added scroll-driven progress-line fill + active gold step highlight, and animated step number reveal in view via main.js.
+Task 23: Added accessible hover/focus interactions for the service price table with smooth gold-tint row transition, subtle horizontal shift/padding expansion, and emphasized price cell styling.
+Task 24: Polished `.cost-calc--service` with gold focus outlines and smooth transitions for inputs/selects, added subtle form-wrap hover glow/scale, and implemented animated calculator result updates (count-up + fade/transform).
+Task 25: Added subtle 3D hover depth to `.service-payment__inner` (perspective + light rotateX/lift) and implemented a soft gold glow around `.service-payment__logo` with a radial pseudo-element and gentle logo drop-shadow.
+Task 26: Added layered dark-blue gradient depth for service sections, thin low-opacity light/gold divider lines between sections, smooth per-section background transitions, and subtle parallax on `.service-features` with reduced-motion fallback.
+Task 27: Added reduced-motion/performance hardening for service page by disabling motion in prefers-reduced-motion, switching timeline progress animation to transform scaleY, removing layout-shift table padding hover animation, and using dynamic will-change with cleanup in reveal JS; verified service template image uses loading="lazy".
+Task 28: Compacted service page mobile spacing/hero height (768/480), switched mobile reveal to fade-only without stagger, and added a service-only fixed bottom CTA bar with safe-area padding plus JS show/hide after the calculator.
+Task 29: Analyzed existing CRM architecture and documented current hidden-CPT/meta/capability/filter/list patterns in `wp-content/themes/ooozakon/CRM-ARCHITECTURE.md` as the baseline for future "Вакансии".
+Task 30: Added ACF fields in `inc/acf.php` for homepage vacancies block, Theme Settings reCAPTCHA keys tab (site/secret), and vacancy page template fields (description + apply button text).
+Task 31: Added editable homepage "Вакансии" block in front-page.php with ACF-driven background/overlay/cards and responsive premium styles in assets/css/home-landing.css (3 cards desktop, stacked mobile, .btn + .js-ripple).
+Task 32: Added vacancies page templates (listing, vacancy, anketa), registered core page "Вакансии" in setup, and auto-ensured example vacancy with child /anketa/ form page template.
+Task 33: Updated template-vacancies.php with responsive vacancy cards and CTA links, plus scoped styles in luxury-pages.css using existing container/card/button patterns.
+Task 34: Implemented `template-vacancy.php` vacancy single rendering with ACF description fallback to page content and added `.btn js-ripple` "Откликнуться" link to the child `anketa` page.
+Task 35: Implemented `template-vacancy-form.php` with AJAX submission (`admin-ajax.php` + nonce), vanilla JS phone mask/validation in `assets/js/vacancies.js`, template-only enqueue in `inc/assets.php`, and server-side reCAPTCHA + anti-spam (honeypot/timing) verification in `inc/vacancy-form.php`.
+Task 36: Extended `inc/crm.php` with hidden `ooozakon_vacancy_lead` CPT (admin-only capabilities) and registered required vacancy meta fields with sanitization/auth callbacks, including default `status` = `new`.
+Task 37: Added vacancy AJAX handler in `inc/crm.php` with nonce/sanitization/validation, ACF-based reCAPTCHA verification, anti-spam checks, secure resume upload to attachment (saved as attachment ID + original filename meta), and JSON success/error response without exposing file URL.
+Task 38: Added CRM submenu page "Вакансии" with date-desc table, status filter via meta_query (Новая/В работе/Отказ/Принят), and per-row link to vacancy application card view on the same page via GET parameter.
+Task 39: Completed CRM vacancy card with admin-post status updates, secure manager-only resume download link, and internal manager comments stored in sanitized post meta history.
+Task 40: Switched vacancy resume downloads to a secure admin-ajax wp_ajax endpoint with manage_options+nonce checks, file streaming headers, and replaced CRM list/card direct upload links with secure endpoint URLs.
+Task 41: Added continuous admin_init vacancies root-page ensure in setup.php to find/create /vakansii/, enforce template-vacancies.php, and flush rewrite rules once on creation.
+Task 42: Refactored vacancy form into shared helper (`inc/vacancy-form.php`), embedded the same AJAX/reCAPTCHA form directly in `template-vacancy.php` (and reused in `template-vacancy-form.php`), and enqueued `assets/js/vacancies.js` for both templates with correct hidden vacancy fields for CRM submit.
+Task 43: Hardened `template-vacancies.php` filtering to exclude technical `anketa*`/`template-vacancy-form.php` child pages so the list and card links show only real vacancy pages.
+Task 44: Added one-time `admin_init` demo seeder in `inc/setup.php` (`ooozakon_vacancies_demo_seed_v1`) to create/populate vacancy pages and homepage vacancy ACF block, set vacancy apply button text, and show an admin reCAPTCHA setup hint when keys are missing.
+Task 45: Created root wedding landing scaffold with `index.html`, mobile-first `css/style.css`, vanilla `js/script.js`, and `images` assets folder.
+Task 46: Added a wedding design system in `css/style.css` with olive/dark-olive/beige/cream CSS variables, Google Fonts (serif/script/sans-serif), and a clear typography hierarchy using variable-based colors only.
+Task 47: Implemented responsive mobile-first layout grid with breakpoints at 768px and 1200px using Flexbox/Grid, improved readable typography scaling, and stabilized section/content behavior across devices.
+Task 48: Implemented Hero markup/content with script text, couple names, central photo, invitation heading/text, wedding date 08/08/2026, and WordPress-ready data attributes.
+Task 49: Added a Hero mini-calendar for August 2026 with landing-style visuals, wedding-date highlight on 08.08.2026, and WordPress-ready data attributes for month/day substitution.
+Task 50: Added a styled "Место проведения" card with Maison La Prairie title, address, venue image, and "Построить маршрут" button, with WordPress-ready data attributes for title/address/image/coordinates.
+Task 51: Added Yandex Maps route behavior for the "Построить маршрут" button in `js/script.js`, building URL from location data attributes with fallback coordinates and opening it in a new tab.
+Task 52: Rebuilt the "Программа дня" section as a minimalist vertical timeline with decorative dividers and WordPress-ready editable blocks for each schedule item.
+Task 53: Implemented full "Дресс-код" section with editable WordPress-ready text fields, color palette swatches with captions, and two outfit example image cards.
+Task 54: Added a new "Совсем скоро" section with a WordPress-ready countdown target attribute and a JavaScript timer updating days, hours, minutes, and seconds every second until 08.08.2026 15:00.
+Task 55: Added complete RSVP "Анкета" markup with June 1 deadline text and fields (name, attendance yes/no, guest count, food preferences, message, submit) using WordPress-ready names/section attributes.
+Task 56: Added RSVP client-side validation for required fields and input rules with inline error messages, non-reloading submit handling, and in-form success confirmation after valid submission.
+Task 57: Added RSVP Telegram Bot API submit flow with all form fields in bot message, robust API handling, and visible success/error statuses after async submit.
+Task 58: Added lightweight scroll reveal animations (fade, slide-up, soft appearance) via IntersectionObserver in script.js with CSS transitions and reduced-motion fallback.
+Task 59: Enabled smooth page scrolling via `scroll-behavior: smooth` and added reduced-motion fallback so anchor section links/buttons scroll smoothly.
+Task 60: Added lightweight section background parallax using transform-based CSS layers and a requestAnimationFrame + IntersectionObserver JavaScript loop with reduced-motion fallback.
+Task 61: Refined UX in `css/style.css` with smoother section transitions, more balanced spacing, decorative soft overlays, richer button hover/active/focus states, improved heading hierarchy, and softer card/form shadows.
+Task 62: Removed WordPress/server files, kept static structure (index.html, css/style.css, js/script.js, images), and added root README with deployment steps for GitHub Pages/Netlify/Vercel.
+Task 63: Optimized loading performance by preconnecting Google Fonts, preloading the hero image, adding responsive image loading priorities/dimensions, deferring JS, enabling content-visibility for below-the-fold sections, and reducing animation/countdown runtime cost in script.js.
+Task 64: Improved a11y with a skip link, stronger keyboard focus states, enhanced form accessibility/error focus behavior, better small-text contrast, and semantic/ARIA refinements.
+Task 65: Added SEO metadata (title/description/robots), Open Graph and Twitter preview tags, and improved heading semantics in the schedule section with h3 titles.
